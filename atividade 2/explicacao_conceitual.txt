@@ -1,0 +1,17 @@
+*1. Agregação: Produto e ItemDoCarrinho*
+O relacionamento entre ItemDoCarrinho e Produto é de Agregação.
+
+Onde ocorre no código: Na linha self.produto = produto dentro do método __init__ de ItemDoCarrinho.
+
+Como garante a independência (Ciclo de Vida):
+- Um objeto Produto (p_monitor, p_mouse, etc.) é criado antes de ser adicionado ao carrinho. Seu ciclo de vida é independente.
+- O ItemDoCarrinho (o "todo") não é responsável por criar nem destruir o Produto (a "parte"). Ele apenas mantém uma referência ao objeto Produto já existente.
+
+*2. Composição: CarrinhoDeCompras e ItemDoCarrinho*
+O relacionamento entre CarrinhoDeCompras e ItemDoCarrinho é de Composição.
+
+Onde ocorre no código: No método adicionar_item de CarrinhoDeCompras, onde a linha novo_item = ItemDoCarrinho(produto, quantidade) cria a instância do item, seguida pela linha self.itens.append(novo_item).
+
+Como garante o encapsulamento e a gestão do ciclo de vida:
+-O CarrinhoDeCompras (o "Composto") é o único responsável por criar (instanciar) os objetos ItemDoCarrinho (o "Componente"). O ItemDoCarrinho não existe por conta própria no contexto do sistema de compras; ele é propriedade do seu carrinho contêiner.
+-Consequência: Os objetos ItemDoCarrinho são encapsulados e geridos pela lista self.itens do carrinho.
